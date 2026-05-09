@@ -17,9 +17,9 @@ def validar(temp):
     return True
 
 
-def evaluar(temp):
+def evaluar(temp, limite):
 
-    if temp > LIMITE_GLOBAL:
+    if temp > limite:
 
         return "ALERTA"
 
@@ -35,7 +35,10 @@ temp = ingresar()
 
 if validar(temp):
 
-    resultado = evaluar(temp)
+    resultado = evaluar(
+    temp,
+    LIMITE_GLOBAL
+)
 
     mostrar(resultado)
 
