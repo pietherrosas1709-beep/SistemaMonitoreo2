@@ -1,18 +1,23 @@
 LIMITE_GLOBAL = 80
 
 
-def validar_temperatura(temp):
+def ingresar():
+
+    return float(
+        input("Ingrese temperatura: ")
+    )
+
+
+def validar(temp):
 
     if temp < 0:
-
-        print("Error: valor inválido")
 
         return False
 
     return True
 
 
-def evaluar_temperatura(temp):
+def evaluar(temp):
 
     if temp > LIMITE_GLOBAL:
 
@@ -21,11 +26,19 @@ def evaluar_temperatura(temp):
     return "NORMAL"
 
 
-temp = float(input("Ingrese temperatura: "))
+def mostrar(resultado):
 
-if validar_temperatura(temp):
+    print("Estado:", resultado)
 
-    estado = evaluar_temperatura(temp)
 
-    print("Estado:", estado)
-    
+temp = ingresar()
+
+if validar(temp):
+
+    resultado = evaluar(temp)
+
+    mostrar(resultado)
+
+else:
+
+    print("Temperatura inválida")
